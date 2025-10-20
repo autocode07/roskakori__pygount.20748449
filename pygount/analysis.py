@@ -486,12 +486,6 @@ class SourceAnalysis:
         return self.state in (SourceState.analyzed, SourceState.duplicate)
 
     def __repr__(self):
-        name_to_value_map = {
-            "path": repr(self.path),
-            "language": repr(self.language),
-            "group": repr(self.group),
-            "state": self.state.name,
-        }
         if self.state == SourceState.analyzed:
             name_to_value_map.update(
                 {
