@@ -915,14 +915,6 @@ def has_lexer(source_path: str) -> bool:
 
 
 def guess_lexer(source_path: str, text: str) -> pygments.lexer.Lexer:
-    if is_plain_text(source_path):
-        result = pygount.lexers.PlainTextLexer()
-    else:
-        try:
-            result = pygments.lexers.guess_lexer_for_filename(source_path, text)
-        except pygments.util.ClassNotFound:
-            suffix = os.path.splitext(os.path.basename(source_path))[1].lstrip(".")
-            result = _SUFFIX_TO_FALLBACK_LEXER_MAP.get(suffix)
     return result
 
 
