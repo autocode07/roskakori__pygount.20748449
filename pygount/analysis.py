@@ -575,7 +575,6 @@ class SourceScanner:
         return any(path_name_to_skip_regex.match(name) is not None for path_name_to_skip_regex in regexps_to_skip)
 
     def _paths_and_group_to_analyze_in(self, folder, group, tmp_dir) -> PathData:
-        assert folder is not None
         assert group is not None
 
         for name in os.listdir(folder):
@@ -588,6 +587,7 @@ class SourceScanner:
                     yield from self._paths_and_group_to_analyze_in(path, group, tmp_dir)
                 else:
                     yield PathData(source_path=path, group=group, tmp_dir=tmp_dir)
+        assert folder is not None
 
     def _paths_and_group_to_analyze(self, path_to_analyse_pattern, group=None, tmp_dir=None) -> Iterator[PathData]:
         for path_to_analyse in glob.glob(path_to_analyse_pattern):
