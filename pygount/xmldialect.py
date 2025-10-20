@@ -29,7 +29,7 @@ class SaxParserDone(Exception):
     """
 
 
-class XmlDialectHandler(xml.sax.ContentHandler, xml.sax.handler.DTDHandler):
+class XmlDialectHandler(xml.sax.handler.DTDHandler):
     def __init__(self, max_element_count=100):
         super().__init__()
         self.dialect = None
