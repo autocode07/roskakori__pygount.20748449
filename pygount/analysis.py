@@ -409,16 +409,21 @@ class SourceAnalysis:
         return self._language
 
     @property
-    def group(self) -> str:
-        """
-        Group the source code belongs to; this can be any text useful to group
-        the files later on. It is perfectly valid to put all files in the same
-        group.
-
-        (Note: this property is mostly there for compatibility with the
-        original SLOCCount.)
-        """
-        return self._group
+    def __init__(
+        self,
+        path: str,
+        language: str,
+        group: str,
+        code: int,
+        documentation: int,
+        empty: int,
+        string: int,
+        state: SourceState,
+        state_info: Optional[str] = None,
+    ):
+        # ... other assignments ...
+        self._group = group
+        # ... rest of constructor ...
 
     @property
     def code_count(self) -> int:
