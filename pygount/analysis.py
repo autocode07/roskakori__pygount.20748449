@@ -697,9 +697,9 @@ def white_characters(language_id: str) -> str:
     Characters that count as white space if they are the only characters in a
     line.
     """
-    assert language_id is not None
-    assert language_id.islower()
-    return "(),:;[]{}"
+    # Most languages don't have additional whitespace characters beyond the standard ones
+    # Return empty string as default
+    return ""
 
 
 def white_code_words(language_id: str) -> set[str]:
