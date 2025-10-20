@@ -915,15 +915,35 @@ def has_lexer(source_path: str) -> bool:
 
 
 def guess_lexer(source_path: str, text: str) -> pygments.lexer.Lexer:
-    if is_plain_text(source_path):
-        result = pygount.lexers.PlainTextLexer()
-    else:
+    """Guess the appropriate lexer for the given source file and text content."""
+    lexer = None
+    
+    # First try to get lexer by filename
+    try:
+        lexer = pygments.lexers.guess_lexer_for_filename(source_path, text)
+    except pygments.util.ClassNotFound:
+        # No lexer found by filename, try other approaches
+        pass
+    
+    # If no lexer found by filename, check our fallback lexers
+    if lexer is None:
+        suffix = os.path.splitext(os.path.basename(source_path))[1].lstrip(".")
+        if suffix in _SUFFIX_TO_FALLBACK_LEXER_MAP:
+            lexer = _SUFFIX_TO_FALLBACK_LEXER_MAP[suffix]
+    
+    # Check if it's a plain text file by name pattern
+    if lexer is None and is_plain_text(source_path):
+        lexer = pygount.lexers.PlainTextLexer()
+    
+    # If still no lexer, try to guess by content only
+    if lexer is None:
         try:
-            result = pygments.lexers.guess_lexer_for_filename(source_path, text)
+            lexer = pygments.lexers.guess_lexer(text)
         except pygments.util.ClassNotFound:
-            suffix = os.path.splitext(os.path.basename(source_path))[1].lstrip(".")
-            result = _SUFFIX_TO_FALLBACK_LEXER_MAP.get(suffix)
-    return result
+            # Last resort: use plain text lexer
+            lexer = pygount.lexers.PlainTextLexer()
+    
+    return lexer
 
 
 def base_language(language: str) -> str:
