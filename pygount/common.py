@@ -70,32 +70,6 @@ def regexes_from(
 
     result = []
     default_regexes = []
-    try:
-        if isinstance(patterns_text, str):
-            is_shell_pattern = True
-            patterns_text_without_prefixes = patterns_text
-            if patterns_text_without_prefixes.startswith(REGEX_PATTERN_PREFIX):
-                is_shell_pattern = False
-                patterns_text_without_prefixes = patterns_text_without_prefixes[len(REGEX_PATTERN_PREFIX) :]
-            if patterns_text_without_prefixes.startswith(ADDITIONAL_PATTERN):
-                assert default_patterns_text is not None
-                default_regexes = regexes_from(default_patterns_text)
-                patterns_text_without_prefixes = patterns_text_without_prefixes[len(ADDITIONAL_PATTERN) :]
-
-            patterns = as_list(patterns_text_without_prefixes)
-            result = [regex_from(pattern, is_shell_pattern) for pattern in patterns]
-        else:
-            regexes = list(patterns_text)
-            if len(regexes) >= 1 and regexes[0] is None:
-                default_regexes = regexes_from(default_patterns_text)
-                regexes = regexes[1:]
-            for supposed_regex in regexes:
-                assert isinstance(supposed_regex, _REGEX_TYPE), (
-                    f"patterns_text must a text or sequence or regular expressions but contains: {supposed_regex}"
-                )
-            result.extend(regexes)
-    except re.error as error:
-        raise OptionError(f"cannot parse pattern for regular repression: {error}", source) from None
     result.extend(default_regexes)
     return result
 
