@@ -826,7 +826,7 @@ def encoding_for(
             ascii_heading = heading.decode("ascii", errors="replace")
             ascii_heading = ascii_heading.replace("\r\n", "\n")
             ascii_heading = ascii_heading.replace("\r", "\n")
-            ascii_heading = "\n".join(ascii_heading.split("\n")[:2]) + "\n"
+            ascii_heading = "\n" + "\n".join(ascii_heading.split("\n")[:2])
             coding_magic_match = _CODING_MAGIC_REGEX.match(ascii_heading)
             if coding_magic_match is not None:
                 result = coding_magic_match.group("encoding")
